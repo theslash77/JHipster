@@ -1,0 +1,304 @@
+/* ==========================================================================
+Tema escuro moderno: navbar flutuante, tipografia grande, superfícies arredondadas
+e azul do JHipster como destaque. Usa o modo escuro nativo do Bootstrap 5.3
+(data-bs-theme="dark" no <html>). Fica por último no global.scss.
+========================================================================== */
+
+:root,
+[data-bs-theme='dark'] {
+  --app-bg: #0f1012;
+  --app-surface: #16171a;
+  --app-surface-2: #1d1f23;
+  --app-border: #2a2c31;
+  --app-text: #e6e8eb;
+  --app-muted: #9aa1ab;
+  --app-accent: #2b78c4;
+  --app-accent-soft: #5aa9ee;
+  --app-radius: 1.25rem;
+  --bs-body-bg: var(--app-bg);
+  --bs-body-color: var(--app-text);
+  --bs-border-color: var(--app-border);
+  --bs-secondary-color: var(--app-muted);
+  --bs-link-color: var(--app-accent-soft);
+  --bs-link-hover-color: #8cc4f6;
+  --bs-link-color-rgb: 90, 169, 238;
+  --bs-link-hover-color-rgb: 140, 196, 246;
+}
+
+body {
+  background: var(--app-bg);
+  color: var(--app-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--app-accent-soft);
+  font-weight: 500;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: #8cc4f6;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(90, 169, 238, 0.55);
+  outline-offset: 2px;
+}
+
+/* Cartão principal */
+.jh-card {
+  padding: 1.75rem;
+  margin-top: 1.5rem;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Na Home o cartão some: a tela inteira vira o "hero" */
+.jh-card:has(> jhi-home) {
+  padding: 0;
+  margin-top: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Títulos de página (listas) com ações alinhadas e responsivas */
+h2[id$='-heading'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Botões */
+.btn {
+  border-radius: 0.75rem;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.05s ease;
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.btn-pill {
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.table .btn-group {
+  gap: 0.35rem;
+  > .btn {
+    border-radius: 0.65rem !important;
+    margin-left: 0 !important;
+  }
+}
+
+/* Tabelas */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+  margin-bottom: 0;
+  vertical-align: middle;
+  thead th {
+    background: var(--app-surface-2);
+    color: var(--app-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--app-border);
+    user-select: none;
+  }
+  thead th[jhisortby]:hover {
+    color: var(--app-text);
+  }
+  tbody tr:hover > * {
+    --bs-table-bg-state: rgba(43, 120, 196, 0.16);
+  }
+}
+
+/* Formulários */
+.form-label {
+  font-weight: 600;
+  color: var(--app-muted);
+  font-size: 0.85rem;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--app-surface-2);
+  border-color: var(--app-border);
+  color: var(--app-text);
+  &::placeholder {
+    color: #6b7280;
+  }
+  &:focus {
+    background-color: var(--app-surface-2);
+    border-color: var(--app-accent-soft);
+    box-shadow: 0 0 0 0.25rem rgba(90, 169, 238, 0.25);
+  }
+}
+
+.readonly,
+.form-control:disabled,
+.form-control[readonly] {
+  background-color: #14151a;
+  opacity: 1;
+}
+
+/* Indicadores de validação do Angular */
+.ng-valid[required],
+.ng-valid.required {
+  border-left-width: 3px;
+  border-left-color: #2e9e5b;
+}
+
+.ng-invalid:not(form) {
+  border-left-width: 3px;
+  border-left-color: #e5534b;
+}
+
+form .btn {
+  min-width: 6rem;
+}
+
+.form-check-input:checked {
+  background-color: var(--app-accent);
+  border-color: var(--app-accent);
+}
+
+/* Páginas de detalhe: rótulo à esquerda, valor à direita */
+.row-md.jh-entity-details {
+  grid-template-columns: minmax(120px, 220px) 1fr;
+  column-gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  > dt {
+    float: none;
+    text-align: left;
+    white-space: normal;
+    color: var(--app-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--app-border);
+  }
+  > dd {
+    margin: 0;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--app-border);
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .row-md.jh-entity-details {
+    grid-template-columns: 1fr;
+    > dt {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+}
+
+/* Alertas, menus, modais e paginação */
+.alert {
+  border-radius: 0.9rem;
+}
+
+.alerts .jhi-toast.top {
+  top: 5.5rem;
+}
+
+.dropdown-menu {
+  padding: 0.4rem;
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border);
+  border-radius: 0.9rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  .dropdown-item {
+    border-radius: 0.55rem;
+    padding: 0.5rem 0.85rem;
+    color: var(--app-text);
+  }
+}
+
+.modal-content {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.pagination {
+  gap: 0.25rem;
+  .page-link {
+    background: var(--app-surface-2);
+    border-radius: 0.65rem;
+    color: var(--app-text);
+    border-color: var(--app-border);
+  }
+  .active > .page-link {
+    background-color: var(--app-accent);
+    border-color: var(--app-accent);
+    color: #fff;
+  }
+}
+
+.card {
+  border-color: var(--app-border);
+  border-radius: var(--app-radius);
+}
+
+.badge {
+  font-weight: 600;
+}
+
+/* Rodapé */
+.footer {
+  padding: 1.5rem 0;
+  margin-top: 1rem;
+  color: var(--app-muted);
+  font-size: 0.875rem;
+  text-align: center;
+  border-top: 1px solid var(--app-border);
+  p {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

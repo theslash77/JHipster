@@ -156,6 +156,7 @@
       "path": "./target/angular/",
       "environment": "all"
     },
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "3aabbd66-5fd9-48de-a4f1-d515487fe579"
   }
 }

@@ -233,4 +233,7 @@ angular-cli removes postcss-rtl processed inline css, processed rules must be ad
     }
   }
 }
+// Camada visual moderna (sobrescreve estilos acima; deve ficar por último)
+@import 'modern-ui';
+
 /* jhipster-needle-scss-add-main JHipster will add new css style */
